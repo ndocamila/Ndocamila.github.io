@@ -10,13 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fcf8fd;--surface:#fff;--ink:#2a1538;--muted:#665275;--line:#e6d8ec;--accent:#8e2f8a;--accent-ink:#fff;--warm:#7a52b8;
+  --bg:#f7f7f7;--surface:#fff;--ink:#161616;--muted:#595959;--line:#dcdcdc;--accent:#262626;--accent-ink:#fff;
   --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--text:"Newsreader",Georgia,serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#150c1d;--surface:#20122c;--ink:#f1e6f6;--muted:#b9a5c8;--line:#382248;--accent:#e08bd4;--accent-ink:#150c1d;--warm:#b79cf0}}
+  --bg:#0d0d0d;--surface:#1a1a1a;--ink:#f0f0f0;--muted:#a8a8a8;--line:#333;--accent:#e6e6e6;--accent-ink:#0d0d0d}}
 :root[data-theme="dark"]{
-  --bg:#150c1d;--surface:#20122c;--ink:#f1e6f6;--muted:#b9a5c8;--line:#382248;--accent:#e08bd4;--accent-ink:#150c1d;--warm:#b79cf0}
+  --bg:#0d0d0d;--surface:#1a1a1a;--ink:#f0f0f0;--muted:#a8a8a8;--line:#333;--accent:#e6e6e6;--accent-ink:#0d0d0d}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:1.15rem;line-height:1.6}
@@ -29,12 +29,6 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 nav{display:flex;gap:1.25rem;font-family:var(--display);font-size:.95rem}
 nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
 .banner{display:block;width:100%;height:auto;margin-top:1.5rem;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
-.grid-l{stroke:var(--line);stroke-width:1}
-.ln{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.35;stroke-linejoin:round}
-.ln.a{stroke:var(--accent);stroke-width:3.2;opacity:1}
-.ln.w{stroke:var(--warm);stroke-width:2.2;opacity:.95}
-.area{fill:var(--accent);opacity:.12}
-.dot{fill:var(--accent)}
 .ring{fill:var(--surface);stroke:var(--accent);stroke-width:3}
 .hero{padding:2rem 0 1.5rem}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,7vw,3.8rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 .5rem}
@@ -72,7 +66,15 @@ footer{border-top:1px solid var(--line);padding:1.75rem 0 3rem;color:var(--muted
 <main><div class="wrap">
 
 <div class="hero" id="home">
-  <svg class="banner" id="banner" viewBox="0 0 800 240" role="img" aria-label="Abstract chart of trend lines with a portrait of Camila on the right"></svg>
+  <svg class="banner" viewBox="0 0 800 240" role="img" aria-label="Hand holding a pen over printed sales charts, with a portrait of Camila on the right">
+    <defs><clipPath id="pc"><circle cx="670" cy="120" r="84"/></clipPath></defs>
+    <!-- Banner photo -->
+    <image href="banner.jpg" width="800" height="240" preserveAspectRatio="xMidYMid slice"/>
+    <circle class="ring" cx="670" cy="120" r="92"/>
+    <circle cx="670" cy="120" r="84" fill="var(--line)"/>
+    <!-- Portrait -->
+    <image href="foto.jpg" x="586" y="36" width="168" height="168" preserveAspectRatio="xMidYMid slice" clip-path="url(#pc)"/>
+  </svg>
   <h1 style="margin-top:1.75rem">Camila</h1>
   <p class="tag">Turning market questions into data-driven decisions</p>
   <div class="social">
@@ -133,26 +135,6 @@ footer{border-top:1px solid var(--line);padding:1.75rem 0 3rem;color:var(--muted
 
 <script>
 (function(){
-  // Banner: abstract trend lines (portrait file: foto.jpg)
-  var svg=document.getElementById("banner"),out="",s=11;
-  function rnd(){s=(s*9301+49297)%233280;return s/233280}
-  for(var g=1;g<5;g++)out+='<line class="grid-l" x1="0" x2="800" y1="'+g*48+'" y2="'+g*48+'"/>';
-  function series(base,amp,trend,w){
-    var p1=rnd()*6,p2=rnd()*6,f1=.012+rnd()*.01,f2=.03+rnd()*.02,pts=[];
-    for(var x=0;x<=800;x+=8){var y=base+trend*(x/800)+amp*Math.sin(x*f1+p1)+amp*.45*Math.sin(x*f2+p2);pts.push([x,y])}
-    return pts}
-  function path(pts){return pts.map(function(q){return q[0]+","+q[1].toFixed(1)}).join(" ")}
-  for(var i=0;i<7;i++)out+='<polyline class="ln" points="'+path(series(60+i*20,16+rnd()*10,-10+rnd()*20))+'"/>';
-  var A=series(170,20,-70),W=series(120,18,-30);
-  out+='<polygon class="area" points="'+path(A)+' 800,240 0,240"/>';
-  out+='<polyline class="ln w" points="'+path(W)+'"/><polyline class="ln a" points="'+path(A)+'"/>';
-  var px=670,py=120,pr=84;
-  out+='<circle class="ring" cx="'+px+'" cy="'+py+'" r="'+(pr+8)+'"/>'+
-       '<defs><clipPath id="pc"><circle cx="'+px+'" cy="'+py+'" r="'+pr+'"/></clipPath></defs>'+
-       '<circle cx="'+px+'" cy="'+py+'" r="'+pr+'" fill="var(--line)"/>'+
-       '<image href="foto.jpg" x="'+(px-pr)+'" y="'+(py-pr)+'" width="'+2*pr+'" height="'+2*pr+'" preserveAspectRatio="xMidYMid slice" clip-path="url(#pc)"/>';
-  svg.innerHTML=out;
-
   var btns=document.querySelectorAll(".filters button"),cards=document.querySelectorAll(".card"),empty=document.getElementById("empty");
   btns.forEach(function(b){b.addEventListener("click",function(){
     var f=b.getAttribute("data-f"),n=0;
